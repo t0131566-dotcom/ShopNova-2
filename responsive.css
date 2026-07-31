@@ -1,0 +1,65 @@
+@media (max-width: 768px) {
+    nav {
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image-area {
+        display: none;
+    }
+
+    .hero-text {
+        padding: 0 28px;
+    }
+
+    section,
+    .cat-strip,
+    .features,
+    .brands,
+    .newsletter,
+    footer {
+        padding: 56px 24px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .testi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .promo-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-img-side {
+        height: 260px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .cart-sidebar {
+        width: 100%;
+    }
+}

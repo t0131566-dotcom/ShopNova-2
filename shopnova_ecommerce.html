@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopNova — Premium Style Store</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT -->
+  <div class="ann-bar">🚀 Free Shipping on Orders Over $99 &nbsp;|&nbsp; Use Code: <strong>NOVA20</strong> for 20% Off
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-logo">Shop<span>Nova</span></a>
+    <ul class="nav-links">
+      <li><a href="#categories">Shop</a></li>
+      <li><a href="#featured">New Arrivals</a></li>
+      <li><a href="#sale">Sale</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="openCart()" title="Cart">
+        🛒
+        <span class="cart-badge" id="cartBadge">3</span>
+      </button>
+      <button class="nav-icon-btn" title="Wishlist">♡</button>
+      <button class="nav-cta">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home" style="padding:0;">
+    <div class="hero-text">
+      <p class="hero-eyebrow">✦ Summer Collection 2026</p>
+      <h1 class="hero-title">Wear the<br><em>Future</em><br>Today</h1>
+      <p class="hero-sub">Curated fashion for the bold. Discover premium pieces that define your identity and elevate
+        every moment.</p>
+      <div class="hero-btns">
+        <a href="#featured" class="btn-primary">Shop Now</a>
+        <a href="#categories" class="btn-outline">Explore</a>
+      </div>
+      <div class="scroll-hint"><span class="scroll-line"></span> Scroll to discover</div>
+    </div>
+    <div class="hero-image-area">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80"
+        alt="Fashion Model">
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">12K+</div>
+          <div class="stat-label">Products</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Brands</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <div class="cat-strip" id="categories">
+    <div style="text-align:center;margin-bottom:40px;">
+      <p class="section-label">Browse by Category</p>
+      <h2 class="section-title">Shop Your Style</h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80" alt="Women">
+        <div class="cat-overlay"></div>
+        <div class="cat-badge">New</div>
+        <div class="cat-label">
+          <div class="cat-name">Women's</div>
+          <div class="cat-count">248 items</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80" alt="Men">
+        <div class="cat-overlay"></div>
+        <div class="cat-label">
+          <div class="cat-name">Men's</div>
+          <div class="cat-count">195 items</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80" alt="Accessories">
+        <div class="cat-overlay"></div>
+        <div class="cat-badge">Trending</div>
+        <div class="cat-label">
+          <div class="cat-name">Accessories</div>
+          <div class="cat-count">132 items</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Footwear">
+        <div class="cat-overlay"></div>
+        <div class="cat-label">
+          <div class="cat-name">Footwear</div>
+          <div class="cat-count">86 items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="products-section" id="featured">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Editor's Picks</p>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Handpicked by our stylists. Updated every week.</p>
+      </div>
+      <a href="#" class="see-all">View All →</a>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="setTab(this)">All</button>
+      <button class="filter-tab" onclick="setTab(this)">New Arrivals</button>
+      <button class="filter-tab" onclick="setTab(this)">Best Sellers</button>
+      <button class="filter-tab" onclick="setTab(this)">On Sale</button>
+      <button class="filter-tab" onclick="setTab(this)">Premium</button>
+    </div>
+    <div class="product-grid" id="productGrid">
+      <!-- Products rendered by JS -->
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    <div class="promo-text-side">
+      <p class="promo-eyebrow">Limited Time Offer</p>
+      <h2 class="promo-title">Summer<br>Sale — Up to<br><em>50% Off</em></h2>
+      <p class="promo-desc">Our biggest sale of the year is here. Premium brands, unbeatable prices. Don't miss your
+        chance to stock up on this season's must-haves.</p>
+      <div class="promo-timer">
+        <div class="timer-block">
+          <div class="timer-num" id="t-d">02</div>
+          <div class="timer-label">Days</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-h">14</div>
+          <div class="timer-label">Hours</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-m">38</div>
+          <div class="timer-label">Mins</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <div class="timer-num" id="t-s">00</div>
+          <div class="timer-label">Secs</div>
+        </div>
+      </div>
+      <a href="#" class="btn-primary">Shop the Sale</a>
+    </div>
+    <div class="promo-img-side">
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80" alt="Sale">
+    </div>
+  </div>
+
+  <!-- SALE PRODUCTS -->
+  <section class="products-section" id="sale" style="background:var(--cream);">
+    <div class="section-header">
+      <div>
+        <p class="section-label">🔥 Hot Deals</p>
+        <h2 class="section-title">On Sale Now</h2>
+      </div>
+      <a href="#" class="see-all">View All →</a>
+    </div>
+    <div class="product-grid" id="saleGrid">
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <div>
+          <div class="feature-title">Free Shipping</div>
+          <div class="feature-desc">On all orders over $99. Fast delivery in 2–5 business days.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">↩️</div>
+        <div>
+          <div class="feature-title">Easy Returns</div>
+          <div class="feature-desc">30-day hassle-free return policy. No questions asked.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <div class="feature-title">Secure Payment</div>
+          <div class="feature-desc">SSL encrypted checkout. Your data is always protected.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💬</div>
+        <div>
+          <div class="feature-title">24/7 Support</div>
+          <div class="feature-desc">Our customer team is always here to help you.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header">
+      <div>
+        <p class="section-label">What Customers Say</p>
+        <h2 class="section-title">Loved by Thousands</h2>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The quality blew me away. I've ordered three times now and every piece has been perfect.
+          ShopNova is my go-to for fashion."</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+            alt="Sarah">
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-role">Verified Buyer ✓</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Fast shipping, stunning packaging, and the clothes fit perfectly. I've recommended
+          ShopNova to all my friends already!"</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+            alt="James">
+          <div>
+            <div class="testi-name">James R.</div>
+            <div class="testi-role">Verified Buyer ✓</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Amazing selection and the sale prices are incredible. Customer service responded in
+          minutes when I had a question. 10/10!"</p>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80"
+            alt="Maya">
+          <div>
+            <div class="testi-name">Maya K.</div>
+            <div class="testi-role">Verified Buyer ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <div class="brands">
+    <h4>Trusted & Featured Brands</h4>
+    <div class="brand-row">
+      <span class="brand-name">Zara</span>
+      <span class="brand-name">H&M</span>
+      <span class="brand-name">Levi's</span>
+      <span class="brand-name">Calvin Klein</span>
+      <span class="brand-name">Nike</span>
+      <span class="brand-name">Gucci</span>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <p class="section-label" style="text-align:center;">Stay in the Loop</p>
+    <h2 class="newsletter-title">Get Exclusive Deals</h2>
+    <p class="newsletter-sub">Subscribe for early access to sales, new arrivals, and style inspiration — delivered to
+      your inbox.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="Enter your email address">
+      <button class="newsletter-btn" onclick="subscribe()">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Shop<span>Nova</span></div>
+        <p class="footer-desc">Premium fashion curated for the modern individual. Quality, style, and sustainability —
+          in every stitch.</p>
+        <div class="social-row">
+          <button class="social-btn">𝕏</button>
+          <button class="social-btn">f</button>
+          <button class="social-btn">📸</button>
+          <button class="social-btn">▶</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">Women's Fashion</a></li>
+          <li><a href="#">Men's Fashion</a></li>
+          <li><a href="#">Kids & Baby</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Footwear</a></li>
+          <li><a href="#">Sale Items</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About ShopNova</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 ShopNova. All rights reserved.</p>
+      <div class="payment-icons">
+        <span class="pay-icon">VISA</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">PayPal</span>
+        <span class="pay-icon">Apple Pay</span>
+        <span class="pay-icon">GPay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-head">
+      <h3>Your Cart (3)</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items">
+      <div class="cart-item">
+        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=200&q=80" alt="Jacket">
+        <div class="cart-item-info">
+          <div class="cart-item-name">Premium Leather Jacket</div>
+          <div class="cart-item-price">$189.00</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn">−</button>
+            <span class="qty-num">1</span>
+            <button class="qty-btn">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="cart-item">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&q=80" alt="Sneakers">
+        <div class="cart-item-info">
+          <div class="cart-item-name">Sport Runner Sneakers</div>
+          <div class="cart-item-price">$94.00</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn">−</button>
+            <span class="qty-num">1</span>
+            <button class="qty-btn">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="cart-item">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200&q=80" alt="Bag">
+        <div class="cart-item-info">
+          <div class="cart-item-name">Structured Mini Bag</div>
+          <div class="cart-item-price">$68.00</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn">−</button>
+            <span class="qty-num">2</span>
+            <button class="qty-btn">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <span class="cart-total-price">$419.00</span>
+      </div>
+      <button class="checkout-btn">Proceed to Checkout →</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+  
+
+  <script>
+    // ── PRODUCT DATA ──
+    const products = [
+      {
+        id: 1, brand: "Nova Studio", name: "Structured Blazer — Ivory",
+        price: 129, old: 180, tag: "new",
+        img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80",
+        rating: 4.8, reviews: 124, sale: false
+      },
+      {
+        id: 2, brand: "Lux Line", name: "High-Rise Slim Trousers",
+        price: 89, old: null, tag: "hot",
+        img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500&q=80",
+        rating: 4.6, reviews: 89, sale: false
+      },
+      {
+        id: 3, brand: "Street Co.", name: "Oversized Graphic Hoodie",
+        price: 64, old: 95, tag: "sale",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBru_H8WirUJZUg1AhDWQeW0O4Edk5xx5iWpGtkaQjHQ&s=10",
+        rating: 4.9, reviews: 312, sale: true
+      },
+      {
+        id: 4, brand: "Silk & Co.", name: "Satin Slip Midi Dress",
+        price: 145, old: 210, tag: "new",
+        img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&q=80",
+        rating: 4.7, reviews: 67, sale: false
+      },
+      {
+        id: 5, brand: "Urban Edge", name: "Denim Cargo Pants",
+        price: 78, old: 110, tag: "sale",
+        img: "https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?w=500&q=80",
+        rating: 4.5, reviews: 201, sale: true
+      },
+      {
+        id: 6, brand: "Maison M.", name: "Cashmere Knit Sweater",
+        price: 198, old: null, tag: null,
+        img: "https://images.unsplash.com/photo-1608748010899-18f300247112?w=500&q=80",
+        rating: 5.0, reviews: 44, sale: false
+      },
+      {
+        id: 7, brand: "Nova Studio", name: "Trench Coat — Camel",
+        price: 249, old: 340, tag: "hot",
+        img: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80",
+        rating: 4.9, reviews: 188, sale: false
+      },
+      {
+        id: 8, brand: "Street Co.", name: "Cropped Denim Jacket",
+        price: 94, old: 130, tag: "sale",
+        img: "https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=500&q=80",
+        rating: 4.6, reviews: 156, sale: true
+      },
+    ];
+
+    const saleProducts = [
+      {
+        id: 9, brand: "Step Style", name: "Platform Leather Loafers",
+        price: 72, old: 130, tag: "sale",
+        img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80",
+        rating: 4.7, reviews: 93, sale: true
+      },
+      {
+        id: 10, brand: "Lux Line", name: "Monogram Shoulder Bag",
+        price: 155, old: 280, tag: "sale",
+        img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&q=80",
+        rating: 4.8, reviews: 71, sale: true
+      },
+      {
+        id: 11, brand: "Nova Studio", name: "Floral Wrap Dress",
+        price: 82, old: 145, tag: "sale",
+        img: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&q=80",
+        rating: 4.6, reviews: 134, sale: true
+      },
+      {
+        id: 12, brand: "Urban Edge", name: "Windbreaker Jacket",
+        price: 68, old: 120, tag: "sale",
+        img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80",
+        rating: 4.4, reviews: 88, sale: true
+      },
+    ];
+
+    let cartCount = 3;
+
+    function tagClass(t) {
+      if (t === "new") return "tag-new";
+      if (t === "sale") return "tag-sale";
+      if (t === "hot") return "tag-hot";
+      return "";
+    }
+
+    function stars(r) {
+      let s = "";
+      for (let i = 1; i <= 5; i++) s += (i <= Math.round(r)) ? "★" : "☆";
+      return s;
+    }
+
+    function off(p, o) { return Math.round((1 - p / o) * 100); }
+
+    function productHTML(p) {
+      const tagHTML = p.tag ? `<span class="product-tag ${tagClass(p.tag)}">${p.tag.toUpperCase()}</span>` : "";
+      const oldHTML = p.old ? `<span class="price-old">$${p.old}</span><span class="price-off">-${off(p.price, p.old)}%</span>` : "";
+      return `
+    <div class="product-card" onclick="addToCart(${p.id},'${p.name}')">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${tagHTML}
+        <div class="product-actions">
+          <button class="action-btn" onclick="event.stopPropagation();showToast('Added to wishlist ♡')">♡</button>
+          <button class="action-btn" onclick="event.stopPropagation();showToast('Quick view coming soon!')">👁</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">
+          <span class="price-now">$${p.price}</span>
+          ${oldHTML}
+        </div>
+        <div class="rating">
+          <span class="stars">${stars(p.rating)}</span>
+          <span class="rating-count">(${p.reviews})</span>
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation();addToCart(${p.id},'${p.name}')">Add to Cart</button>
+      </div>
+    </div>`;
+    }
+
+    function renderProducts() {
+      document.getElementById("productGrid").innerHTML = products.map(productHTML).join("");
+      document.getElementById("saleGrid").innerHTML = saleProducts.map(productHTML).join("");
+    }
+
+    function setTab(el) {
+      document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+      showToast("Filtering products...");
+    }
+
+    function addToCart(id, name) {
+      cartCount++;
+      document.getElementById("cartBadge").textContent = cartCount;
+      showToast(`✓ "${name.split("—")[0].trim()}" added to cart`);
+    }
+
+    function openCart() {
+      document.getElementById("cartOverlay").classList.add("open");
+      document.getElementById("cartSidebar").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCart() {
+      document.getElementById("cartOverlay").classList.remove("open");
+      document.getElementById("cartSidebar").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function subscribe() {
+      const inp = document.querySelector(".newsletter-input");
+      if (inp.value.includes("@")) {
+        showToast("🎉 You're subscribed! Welcome to the family.");
+        inp.value = "";
+      } else {
+        showToast("Please enter a valid email address.");
+      }
+    }
+
+    // ── COUNTDOWN ──
+    function startTimer() {
+      const end = new Date();
+      end.setDate(end.getDate() + 2);
+      end.setHours(end.getHours() + 14);
+
+      function tick() {
+        const now = new Date();
+        let diff = Math.max(0, end - now);
+        const d = Math.floor(diff / 86400000); diff %= 86400000;
+        const h = Math.floor(diff / 3600000); diff %= 3600000;
+        const m = Math.floor(diff / 60000); diff %= 60000;
+        const s = Math.floor(diff / 1000);
+        document.getElementById("t-d").textContent = String(d).padStart(2, "0");
+        document.getElementById("t-h").textContent = String(h).padStart(2, "0");
+        document.getElementById("t-m").textContent = String(m).padStart(2, "0");
+        document.getElementById("t-s").textContent = String(s).padStart(2, "0");
+      }
+      setInterval(tick, 1000); tick();
+    }
+
+    // ── INIT ──
+    renderProducts();
+    startTimer();
+  </script>
+</body>
+
+</html>
